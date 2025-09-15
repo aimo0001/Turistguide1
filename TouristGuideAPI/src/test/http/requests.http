@@ -1,0 +1,23 @@
+### 1) Se ALLE
+GET http://localhost:8080/attractions
+
+### 2) Se EN (skift navnet hvis du vil teste en anden)
+GET http://localhost:8080/attractions/Tivoli
+
+### 3) Opret ny (forvent 201 Created + JSON med den nye)
+POST http://localhost:8080/attractions/create?name=Zoo&description=Dyrepark
+
+### 4) Tjek at den nye ER med (forvent 200 OK + "Zoo" i listen)
+GET http://localhost:8080/attractions
+
+### 5) Se den nye enkeltvis (forvent 200 OK)
+GET http://localhost:8080/attractions/Zoo
+
+### 6) Opdater beskrivelsen (forvent 200 OK + opdateret JSON)
+POST http://localhost:8080/attractions/Zoo/update?description=Ny%20Zoo%20beskrivelse
+
+### 7) Slet den (forvent 204 No Content)
+DELETE http://localhost:8080/attractions/Zoo
+
+### 8) Tjek at den er væk (forvent 404 Not Found)
+GET http://localhost:8080/attractions/Zoo
